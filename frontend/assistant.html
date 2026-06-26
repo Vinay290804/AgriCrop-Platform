@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ask AgriCrop</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">A</div><div><h1>AgriCrop</h1><span>Farmer Advisory</span></div></div>
+        <nav class="nav">
+          <a href="index.html">Farm Overview</a>
+          <a href="disease.html">Scan Crop</a>
+          <a href="moisture.html">Water Advice</a>
+          <a href="map.html">Nearby Alerts</a>
+          <a href="farm.html">Farms</a>
+          <a href="guide.html">Treatment Guide</a>
+          <a href="assistant.html">Ask AgriCrop</a>
+        </nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div><h2>Ask AgriCrop</h2><p>Describe the crop problem in English, Telugu, or Hindi.</p></div>
+          <span class="pill">Voice-ready helper</span>
+        </header>
+        <section class="grid two-col">
+          <form class="card form-grid" id="assistantForm">
+            <div class="field">
+              <label for="language">Language</label>
+              <select id="language" name="language">
+                <option value="en">English</option>
+                <option value="te">Telugu</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="question">Your question</label>
+              <input id="question" name="question" value="My tomato leaves have yellow spots." required>
+            </div>
+            <div class="field full">
+              <button type="button" class="ghost" id="voiceButton">Start Voice</button>
+              <button type="submit">Ask AgriCrop</button>
+            </div>
+          </form>
+          <aside class="card">
+            <div class="section-title"><h3>Answer</h3></div>
+            <div id="assistantResult"><p class="muted">Ask about yellow spots, white powder, rust color, or leaf spots.</p></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/assistant.js"></script>
+  </body>
+</html>
+

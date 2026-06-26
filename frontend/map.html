@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriCrop Nearby Alerts</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">A</div><div><h1>AgriCrop</h1><span>Smart Farming Assistant</span></div></div>
+        <nav class="nav">
+          <a href="index.html">Farm Overview</a>
+          <a href="disease.html">Scan Crop</a>
+          <a href="moisture.html">Water Advice</a>
+          <a href="map.html">Nearby Alerts</a>
+          <a href="farm.html">Farms</a>
+          <a href="guide.html">Treatment Guide</a>
+          <a href="assistant.html">Ask AgriCrop</a>
+        </nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div><h2>Nearby Disease Alerts</h2><p>Check disease cases reported near your farm.</p></div>
+          <span class="pill">Low, medium, high</span>
+        </header>
+        <section class="card">
+          <div id="map"></div>
+        </section>
+        <section class="grid two-col" style="margin-top:18px">
+          <article class="card">
+            <div class="section-title"><h3>Nearby Outbreak Alert</h3><button class="ghost" id="alertButton" type="button">Check 3 km</button></div>
+            <div id="nearbyAlert"><p class="muted">Checks disease reports near Hyderabad demo coordinates.</p></div>
+          </article>
+          <article class="card">
+            <div class="section-title"><h3>Map Layers</h3></div>
+            <p class="muted">Circle markers show disease reports. Larger translucent zones represent weighted heat intensity by severity.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+  </body>
+</html>

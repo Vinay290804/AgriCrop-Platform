@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriCrop Crop Scan</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">A</div><div><h1>AgriCrop</h1><span>Farmer Advisory</span></div></div>
+        <nav class="nav">
+          <a href="index.html">Farm Overview</a>
+          <a href="disease.html">📷 Scan Crop</a>
+          <a href="moisture.html">Water Advice</a>
+          <a href="map.html">📍 Nearby Alerts</a>
+          <a href="farm.html">Farms</a>
+          <a href="guide.html">💊 Treatment Guide</a>
+          <a href="assistant.html">🎤 Ask AgriCrop</a>
+        </nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div><h2>📷 Take Photo of Crop Leaf</h2><p>Take a clear photo, let AgriCrop check it, and get treatment advice.</p></div>
+          <span class="pill">Camera or gallery</span>
+        </header>
+        <section class="grid two-col">
+          <form class="card form-grid" id="diseaseForm">
+            <div class="field">
+              <label for="farm_id">Farm</label>
+              <select id="farm_id" name="farm_id">
+                <option value="farm-1">Paddy Field</option>
+                <option value="farm-2">Cotton Field</option>
+                <option value="farm-3">Mango Orchard</option>
+                <option value="farm-4">Coconut Farm</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="image">Take Photo or Upload from Gallery</label>
+              <input id="image" name="image" type="file" accept="image/*" capture="environment" required>
+            </div>
+            <div class="field full">
+              <button type="submit">Check Crop Leaf</button>
+            </div>
+            <div class="field full" id="result"></div>
+          </form>
+          <aside class="card">
+            <div class="section-title"><h3>How It Works</h3></div>
+            <ol class="simple-list">
+              <li>Take a clear photo of one affected leaf.</li>
+              <li>AgriCrop checks the disease.</li>
+              <li>Get spray, dose, and treatment timing.</li>
+            </ol>
+            <div class="section-title"><h3>Photo Preview</h3></div>
+            <div class="image-preview" id="preview"><span class="muted">Selected image appears here</span></div>
+          </aside>
+        </section>
+        <section class="card" style="margin-top:18px">
+          <div class="section-title"><h3>Supported Crops</h3></div>
+          <p class="muted">Tomato, Potato, Rice, Wheat, Cotton, Maize, Chili</p>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/disease.js"></script>
+  </body>
+</html>

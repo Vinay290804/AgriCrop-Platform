@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriCrop Water Advice</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">A</div><div><h1>AgriCrop</h1><span>Smart Farming Assistant</span></div></div>
+        <nav class="nav">
+          <a href="index.html">Farm Overview</a>
+          <a href="disease.html">📷 Scan Crop</a>
+          <a href="moisture.html">Water Advice</a>
+          <a href="map.html">📍 Nearby Alerts</a>
+          <a href="farm.html">Farms</a>
+          <a href="guide.html">💊 Treatment Guide</a>
+          <a href="assistant.html">🎤 Ask AgriCrop</a>
+        </nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div><h2>Water Advice</h2><p>Know when and how much water your crop needs.</p></div>
+          <span class="pill">Simple field advice</span>
+        </header>
+        <section class="grid two-col">
+          <form class="card form-grid" id="moistureForm">
+            <div class="field">
+              <label for="farm_id">Farm</label>
+              <select id="farm_id" name="farm_id"><option value="farm-1">Paddy Field</option><option value="farm-2">Cotton Field</option><option value="farm-3">Mango Orchard</option><option value="farm-4">Coconut Farm</option></select>
+            </div>
+            <div class="field">
+              <label for="soil_type" title="Choose the soil in your field">Soil type</label>
+              <select id="soil_type" name="soil_type"><option>Loamy</option><option>Sandy</option><option>Clay</option><option>Black</option><option>Red</option></select>
+            </div>
+            <div class="field"><label for="temperature" title="Today's outside temperature">🌡 Current Temperature</label><input id="temperature" name="temperature" type="number" value="31" required></div>
+            <div class="field"><label for="humidity" title="Moisture in the air">💧 Air Moisture</label><input id="humidity" name="humidity" type="number" value="62" required></div>
+            <div class="field"><label for="rainfall" title="Rain received recently">🌧 Recent Rain</label><input id="rainfall" name="rainfall" type="number" value="8" required></div>
+            <div class="field"><label for="wind_speed" title="How windy it is now">💨 Wind Condition</label><input id="wind_speed" name="wind_speed" type="number" value="10" required></div>
+            <div class="field"><label for="area">Area acres</label><input id="area" name="area" type="number" value="2.5" step="0.1" required></div>
+            <div class="field"><label for="crop_type">Crop type</label><select id="crop_type" name="crop_type"><option>Paddy</option><option>Cotton</option><option>Maize</option><option>Wheat</option><option>Tomato</option><option>Chilli</option><option>Groundnut</option><option>Sugarcane</option><option>Mango</option><option>Coconut</option><option>Banana</option><option>Papaya</option><option>Turmeric</option><option>Sunflower</option></select></div>
+            <div class="field full"><button type="submit">Get Water Advice</button></div>
+          </form>
+          <aside class="card">
+            <div class="section-title"><h3>Water Advice</h3></div>
+            <div id="moistureResult"><p class="muted">Enter field conditions to know when to water.</p></div>
+          </aside>
+        </section>
+        <section class="grid two-col" style="margin-top:18px">
+          <article class="card">
+            <div class="section-title"><h3>7-Day Disease Forecast</h3><button class="ghost" id="forecastButton" type="button">Forecast</button></div>
+            <div id="forecastResult"><p class="muted">Uses weather inputs from the form.</p></div>
+          </article>
+          <article class="card">
+            <div class="section-title"><h3>Crop Yield Prediction</h3><button class="ghost" id="yieldButton" type="button">Predict</button></div>
+            <div id="yieldResult"><p class="muted">Combines crop, moisture, rainfall, and disease history.</p></div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/moisture.js"></script>
+  </body>
+</html>

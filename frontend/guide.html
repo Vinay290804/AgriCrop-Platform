@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriCrop Treatment Guide</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">A</div><div><h1>AgriCrop</h1><span>Farmer Advisory</span></div></div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="disease.html">Check Crop</a>
+          <a href="moisture.html">Water Advice</a>
+          <a href="guide.html">Disease Treatment</a>
+          <a href="moisture.html#forecastResult">Weather</a>
+          <a href="map.html">Alerts</a>
+          <a href="assistant.html">Ask AI</a>
+          <a href="farm.html">Farms</a>
+        </nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div><h2>Crop Library</h2><p>Find diseases, pests, fertilizers, and crop-specific care.</p></div>
+          <span class="pill">Multi-crop guide</span>
+        </header>
+        <section class="card">
+          <div class="section-title"><h3>Select Crop</h3></div>
+          <select id="cropSelect"></select>
+        </section>
+        <section class="grid two-col" id="guideList" style="margin-top:18px"></section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/guide.js"></script>
+  </body>
+</html>
+

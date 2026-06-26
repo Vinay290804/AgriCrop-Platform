@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriCrop Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <h1>AgriCrop</h1>
+            <span>Smart Crop Management</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="index.html">&#127968; Home</a>
+          <a href="disease.html">&#128247; Check Crop</a>
+          <a href="moisture.html">&#128167; Water Advice</a>
+          <a href="guide.html">&#128138; Disease Treatment</a>
+          <a href="moisture.html#forecastResult">&#127782; Weather</a>
+          <a href="map.html">&#128680; Alerts</a>
+          <a href="assistant.html">&#127908; Ask AI</a>
+          <a href="farm.html">Add Field</a>
+        </nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h2 data-i18n="dashboardTitle">&#127806; AgriCrop</h2>
+            <p data-i18n="dashboardSubtitle">Smart Agriculture Intelligence</p>
+          </div>
+          <select class="pill" id="languageSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="te">Telugu</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </header>
+
+        <section class="grid two-col">
+          <article class="card health-hero">
+            <span>Farm Health Score</span>
+            <strong id="farmHealthScore">85 / 100</strong>
+            <p id="farmHealthLabel">Healthy</p>
+          </article>
+          <article class="card emergency-card">
+            <h3>My Crop Looks Sick</h3>
+            <p class="muted">Open the camera and check the leaf immediately.</p>
+            <a href="disease.html" class="button-link">&#128680; Check My Crop</a>
+          </article>
+        </section>
+
+        <section class="card" style="margin-top:18px">
+          <div class="section-title">
+            <h3>Select Field</h3>
+            <a class="pill" href="farm.html">Add Field</a>
+          </div>
+          <select id="fieldSelect" aria-label="Select field">
+            <option>Main Field</option>
+          </select>
+          <div class="field-summary" id="fieldSummary">
+            <span>Field Name: Main Field</span>
+            <span>Crop: Paddy</span>
+            <span>Area: 2.5 Acres</span>
+          </div>
+        </section>
+
+        <section class="grid stats" style="margin-top:18px">
+          <a class="card stat action-card" href="disease.html"><span>One-click camera check</span><strong>&#128247; Check My Crop</strong></a>
+          <a class="card stat action-card" href="moisture.html"><span>Irrigation help</span><strong>&#128167; Water Advice</strong></a>
+          <a class="card stat action-card" href="#todayTasks"><span>What to do today</span><strong>&#128203; Today's Tasks</strong></a>
+          <a class="card stat action-card" href="guide.html"><span>Spray, dose, recovery</span><strong>&#128138; Treatment Guide</strong></a>
+          <a class="card stat action-card" href="map.html"><span>Nearby crop issues</span><strong>&#128205; Alerts</strong></a>
+          <a class="card stat action-card" href="assistant.html"><span>Ask in your language</span><strong>&#127908; Ask AI</strong></a>
+        </section>
+
+        <section class="grid stats" style="margin-top:18px">
+          <article class="card stat"><span>Crop Health</span><strong id="cropHealth">Healthy</strong></article>
+          <article class="card stat"><span>Water Needed</span><strong id="waterRequirement">Tomorrow</strong></article>
+          <article class="card stat"><span>Weather</span><strong>Rain in 2 days</strong></article>
+          <article class="card stat"><span>Disease Risk</span><strong id="diseaseRisk">Low</strong></article>
+        </section>
+
+        <section class="grid two-col" style="margin-top:18px">
+          <article class="card" id="todayTasks">
+            <div class="section-title"><h3>Today's Tasks</h3></div>
+            <ul class="alert-list" id="todayTaskList"></ul>
+          </article>
+          <article class="card">
+            <div class="section-title"><h3>Crop Calendar</h3></div>
+            <ul class="alert-list" id="cropCalendar"></ul>
+          </article>
+        </section>
+
+        <section class="card" style="margin-top:18px">
+          <div class="section-title"><h3>Compare Fields</h3><a class="pill" href="farm.html">Manage Fields</a></div>
+          <div class="grid stats" id="fieldComparison"></div>
+        </section>
+
+        <section class="grid two-col" style="margin-top:18px">
+          <article class="card">
+            <div class="section-title"><h3>Disease Timeline</h3><a class="pill" href="disease.html">Scan</a></div>
+            <div class="timeline" id="diseaseTimeline"></div>
+          </article>
+          <aside class="grid">
+            <article class="card">
+              <div class="section-title"><h3>Smart Alerts</h3></div>
+              <ul class="alert-list" id="alerts"></ul>
+            </article>
+            <article class="card">
+              <div class="section-title"><h3>Nearby Disease Watch</h3></div>
+              <ul class="alert-list" id="outbreakPredictions"></ul>
+            </article>
+          </aside>
+        </section>
+
+        <section class="card" style="margin-top:18px">
+          <div class="section-title"><h3>Water History</h3></div>
+          <canvas id="moistureChart" height="100"></canvas>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

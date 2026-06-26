@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriCrop Farm Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">A</div><div><h1>AgriCrop</h1><span>Smart Farming Assistant</span></div></div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="disease.html">Check Crop</a>
+          <a href="moisture.html">Water Advice</a>
+          <a href="guide.html">Disease Treatment</a>
+          <a href="moisture.html#forecastResult">Weather</a>
+          <a href="map.html">Alerts</a>
+          <a href="assistant.html">Ask AI</a>
+          <a href="farm.html">Farms</a>
+        </nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div><h2>Add Your Farm</h2><p>Enter the farm name and village details.</p></div>
+          <span class="pill">Village location</span>
+        </header>
+        <section class="grid two-col">
+          <form class="card form-grid" id="farmForm">
+            <div class="field"><label for="farm_name">Farm name</label><input id="farm_name" name="farm_name" required></div>
+            <div class="field"><label for="crop_type">Crop type</label><select id="crop_type" name="crop_type" required><option>Paddy</option><option>Cotton</option><option>Maize</option><option>Wheat</option><option>Tomato</option><option>Chilli</option><option>Groundnut</option><option>Sugarcane</option><option>Mango</option><option>Coconut</option><option>Banana</option><option>Papaya</option><option>Turmeric</option><option>Sunflower</option></select></div>
+            <div class="field"><label for="area">Area acres</label><input id="area" name="area" type="number" step="0.1" required></div>
+            <div class="field"><label for="village">Village</label><input id="village" name="village" required></div>
+            <div class="field"><label for="mandal">Mandal</label><input id="mandal" name="mandal" required></div>
+            <div class="field"><label for="district">District</label><input id="district" name="district" required></div>
+            <div class="field"><label for="country">Country</label><input id="country" name="country" value="India" required></div>
+            <div class="field full"><button type="submit">Register Farm</button></div>
+          </form>
+          <aside class="card">
+            <div class="section-title"><h3>Registered Farms</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Crop</th><th>Village</th><th>Mandal</th><th>District</th><th>Country</th></tr></thead>
+                <tbody id="farmRows"></tbody>
+              </table>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script>
+      async function refreshFarms() {
+        const data = await apiGet("/farm");
+        document.getElementById("farmRows").innerHTML = data.farms.map((farm) => {
+          return `<tr><td>${farm.farm_name}</td><td>${farm.crop_type}</td><td>${farm.village || ""}</td><td>${farm.mandal || ""}</td><td>${farm.district || ""}</td><td>${farm.country || ""}</td></tr>`;
+        }).join("");
+      }
+      document.getElementById("farmForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        await apiPost("/farm/register", Object.fromEntries(new FormData(event.target).entries()));
+        event.target.reset();
+        refreshFarms();
+      });
+      refreshFarms();
+    </script>
+  </body>
+</html>
